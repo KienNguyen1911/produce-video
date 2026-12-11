@@ -1,0 +1,21 @@
+{
+  "google_tts": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "vi-vn-training-2",
+    "style": "Giọng đọc tiếng Việt tự nhiên, ấm áp, rõ ràng, tốc độ trò chuyện vừa phải."
+  },
+  "pexels": {
+    "base_url": "https://api.pexels.com",
+    "per_page": 8,
+    "orientation": "portrait"
+  },
+  "rev_flow": {
+    "base_url": "http://127.0.0.1:4000",
+    "root": "D:/Dev/rev-flow",
+    "model": "nano_banana_2_1",
+    "aspect_ratio": "9:16",
+    "count": 1,
+    "remove_watermark": false
+  }
+}

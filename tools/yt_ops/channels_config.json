@@ -1,0 +1,126 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "profiles_root": "%LOCALAPPDATA%\\yt-studio-profiles",
+  "reports_dir": "d:/html-video/outputs/reports",
+  "studio_language": "en",
+  "track_published_after": "2026-11-01",
+  "ignore_video_ids": [],
+  "shorts_channels": {
+    "ch04": {
+      "channel_id": "UCnoet8qh21LIXDqFVVaC_1w",
+      "channel_name": "定番の裏話",
+      "profile_subdir": "ch04",
+      "debug_port": 9224
+    }
+  },
+  "channels": {
+    "ch01": {
+      "key": "ch01",
+      "label": "CH01 Tâm lý học & Não bộ",
+      "channel_name": "ユングの眼鏡Jun",
+      "channel_id": "UCUcWg8QR3OZ1iCH99SrEnJw",
+      "output_dir": "d:/html-video/outputs/ch01-jp-psychology",
+      "channel_plan": "d:/html-video/outputs/ch01-jp-psychology/CHANNEL_PLAN.md",
+      "profile_subdir": "ch01",
+      "debug_port": 9221,
+      "schedule_slots_vn": [
+        {
+          "weekday": "Mon",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Thu",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Sat",
+          "time": "16:00"
+        }
+      ],
+      "upload_defaults": {
+        "video_language": "Japanese",
+        "category": "Education",
+        "made_for_kids": false,
+        "visibility": "schedule"
+      },
+      "targets": {
+        "ctr_min_pct": 2.0,
+        "avd_min_pct": 40.0,
+        "ret30_min_pct": 60.0,
+        "browse_min_pct": 15.0
+      }
+    },
+    "ch02": {
+      "key": "ch02",
+      "label": "CH02 Tài chính & Kinh tế JP",
+      "channel_name": "数字の余白",
+      "channel_id": "UCjf0jn_t-wPU7fJ3IEysI0w",
+      "output_dir": "d:/html-video/outputs/ch02-jp-finance",
+      "channel_plan": "d:/html-video/outputs/ch02-jp-finance/CHANNEL_PLAN.md",
+      "profile_subdir": "ch02",
+      "debug_port": 9222,
+      "schedule_slots_vn": [
+        {
+          "weekday": "Mon",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Wed",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Fri",
+          "time": "17:00"
+        }
+      ],
+      "upload_defaults": {
+        "video_language": "Japanese",
+        "category": "Education",
+        "made_for_kids": false,
+        "visibility": "schedule"
+      },
+      "targets": {
+        "ctr_min_pct": 2.5,
+        "avd_min_pct": 42.0,
+        "ret30_min_pct": 62.0,
+        "browse_min_pct": 15.0
+      }
+    },
+    "ch03": {
+      "key": "ch03",
+      "label": "CH03 Tài liệu & Lịch sử JP",
+      "channel_name": "歴史の交差点",
+      "channel_id": "UC9wv0dsdwuF5pB_qvuYrVDg",
+      "output_dir": "d:/html-video/outputs/ch03-jp-documentary",
+      "channel_plan": "d:/html-video/outputs/ch03-jp-documentary/CHANNEL_PLAN.md",
+      "profile_subdir": "ch03",
+      "debug_port": 9223,
+      "schedule_slots_vn": [
+        {
+          "weekday": "Tue",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Thu",
+          "time": "17:00"
+        },
+        {
+          "weekday": "Sun",
+          "time": "17:00"
+        }
+      ],
+      "upload_defaults": {
+        "video_language": "Japanese",
+        "category": "Education",
+        "made_for_kids": false,
+        "visibility": "schedule"
+      },
+      "targets": {
+        "ctr_min_pct": 2.5,
+        "avd_min_pct": 45.0,
+        "ret30_min_pct": 65.0,
+        "browse_min_pct": 15.0
+      }
+    }
+  }
+}

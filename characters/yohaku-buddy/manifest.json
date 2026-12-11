@@ -1,0 +1,39 @@
+{
+  "id": "yohaku-buddy",
+  "name": "Yohaku-kun (余白くん — CH02 Finance Matte Clay Edition)",
+  "version": "2.0.0",
+  "style": "3D Matte Clay Creature Mascot (SAMS-inspired soft radial shading, twin coin-sprout ears, warm cream belly with crimson 余 hanko seal, 3-view turnaround Front/Side/Back, hand-locked props)",
+  "files": ["rig.js", "presets.js", "character-sheet.html", "character-sheet-v2.png"],
+  "views": ["front", "side", "back"],
+  "palette": {
+    "bodyHi": "#FAD06C",
+    "bodyMid": "#E5A00D",
+    "bodySh": "#B57306",
+    "bellyMid": "#F5EFE2",
+    "ink": "#141210",
+    "crimson": "#C82333"
+  },
+  "moods": [
+    "calm_happy",
+    "deep_focus",
+    "determined",
+    "anxious",
+    "shocked",
+    "tired"
+  ],
+  "actions": [
+    "idle",
+    "wave",
+    "adjust_glasses",
+    "inspect_report",
+    "count_bills",
+    "stamp_trap",
+    "crash_shock",
+    "compound_chill",
+    "think_calc",
+    "push_chart",
+    "run_cycle",
+    "watch_back",
+    "celebrate_margin"
+  ]
+}

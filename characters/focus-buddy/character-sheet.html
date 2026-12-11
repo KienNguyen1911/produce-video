@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Character Sheet v2.0 — Jun-Buddy (ユングの眼鏡Jun Edition)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      if (!window.gsap) {
+        window.gsap = {
+          timeline(opts = {}) {
+            const tl = {
+              _clock: null,
+              _dur: 2,
+              to(obj, vars) { tl._clock = obj; tl._dur = vars.duration || 2; return tl; },
+              progress(p) {
+                if (tl._clock) tl._clock.t = p * tl._dur;
+                if (opts.onUpdate) opts.onUpdate();
+              },
+            };
+            return tl;
+          },
+        };
+      }
+    </script>
+    <script src="rig.js"></script>
+    <script src="presets.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4efe6;
+      }
+      #root {
+        width: 1920px;
+        height: 1080px;
+      }
+      #sheet {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <canvas id="sheet" width="1920" height="1080" data-layout-ignore="true"></canvas>
+    </div>
+
+    <script>
+      const cv = document.getElementById("sheet");
+      const ctx = cv.getContext("2d");
+      const { PALETTE, drawBuddy } = window.FocusRig;
+
+      function drawCard(x, y, w, h, label, badge = null) {
+        ctx.save();
+        ctx.fillStyle = "rgba(32, 45, 43, 0.055)";
+        ctx.beginPath();
+        ctx.roundRect(x + 4, y + 6, w, h, 18);
+        ctx.fill();
+
+        ctx.fillStyle = "#FAF7EA";
+        ctx.strokeStyle = "rgba(32, 45, 43, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        if (badge) {
+          ctx.fillStyle = badge.bg || "#EAE4CC";
+          ctx.beginPath();
+          ctx.roundRect(x + 16, y + 14, badge.w || 110, 24, 12);
+          ctx.fill();
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = badge.fg || PALETTE.ink;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badge.text, x + 16 + (badge.w || 110) / 2, y + 26);
+        }
+
+        ctx.font = '700 15px "JetBrains Mono", "Segoe UI", sans-serif';
+        ctx.fillStyle = PALETTE.inkMuted;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(label, x + w / 2, y + h - 18);
+        ctx.restore();
+      }
+
+      function renderSheet(t) {
+        ctx.fillStyle = "#F4EFE6";
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Editorial top band
+        ctx.font = '700 17px "JetBrains Mono", monospace';
+        ctx.fillStyle = PALETTE.terracotta;
+        ctx.textAlign = "left";
+        ctx.fillText("CHARACTER SHEET v2.0 · JUN-BUDDY (ユングの眼鏡JUN EDITORIAL EDITION)", 72, 60);
+
+        ctx.font = '700 40px "Segoe UI", "Inter", sans-serif';
+        ctx.fillStyle = PALETTE.ink;
+        ctx.fillText("Cặp kính tròn Jung · Tay giấy tối giản · 6 Biểu cảm · 4 Hành động chiều sâu", 72, 112);
+
+        // Version pill
+        ctx.save();
+        ctx.fillStyle = PALETTE.ink;
+        ctx.beginPath();
+        ctx.roundRect(1608, 48, 240, 44, 22);
+        ctx.fill();
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillStyle = "#FFFCF3";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("CH01 · v2.0 UPGRADE", 1728, 70);
+        ctx.restore();
+
+        // Left Hero Panel: Anatomy, Upgrade Callouts & Palette
+        drawCard(72, 148, 520, 868, "TẠO HÌNH CHUẨN v2 · JUN-BUDDY", {
+          text: "NO BOXING GLOVES",
+          w: 148,
+          bg: "#E9D9C8",
+          fg: PALETTE.terracottaDark,
+        });
+
+        window.FocusBuddy.play(ctx, t, {
+          action: "adjust_glasses",
+          x: 312,
+          y: 505,
+          scale: 1.48,
+          mood: "deep_focus",
+          lookX: -0.15,
+        });
+
+        // Clean non-overlapping callout pointing to temple rim
+        ctx.save();
+        ctx.strokeStyle = "rgba(32, 45, 43, 0.4)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(378, 342);
+        ctx.lineTo(440, 266);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '700 14px "Segoe UI", sans-serif';
+        ctx.fillStyle = PALETTE.terracotta;
+        ctx.fillText("Kính tròn gọng mảnh", 412, 254);
+
+        // Callouts on Hero
+        ctx.font = '600 16px "Segoe UI", sans-serif';
+        ctx.fillStyle = PALETTE.ink;
+        ctx.fillText("✓ Đeo kính tròn Jung (#202D2B + tròng lóe sáng)", 106, 650);
+        ctx.fillText("✓ Đổi sang tay giấy tối giản (bỏ găng đấm bốc)", 106, 686);
+        ctx.fillText("✓ Kính tự trượt nhẹ / nghiêng theo tâm trạng", 106, 722);
+        ctx.fillText("✓ Tab bookmark đỏ + góc gấp giấy + boil 12fps", 106, 758);
+
+        // Palette Swatches
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = PALETTE.inkMuted;
+        ctx.fillText("EDITORIAL PALETTE", 106, 808);
+        const swatches = [
+          { col: PALETTE.paper, name: "#FFFCF3" },
+          { col: "#F4EFE6", name: "#F4EFE6" },
+          { col: PALETTE.ink, name: "#202D2B" },
+          { col: PALETTE.terracotta, name: "#C8553D" },
+          { col: PALETTE.sage, name: "#6FA38D" },
+          { col: PALETTE.amber, name: "#E9C46A" },
+        ];
+        swatches.forEach((s, i) => {
+          const sx = 132 + i * 74;
+          ctx.fillStyle = s.col;
+          ctx.strokeStyle = PALETTE.ink;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sx, 855, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = PALETTE.inkMuted;
+          ctx.textAlign = "center";
+          ctx.fillText(s.name, sx, 895);
+        });
+        ctx.restore();
+
+        // Top Right Grid: 6 Expressions (showing glasses behavior per mood)
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillStyle = PALETTE.ink;
+        ctx.textAlign = "left";
+        ctx.fillText("01 · 6 BIỂU CẢM & TƯƠNG TÁC GỌNG KÍNH (EXPRESSIONS)", 632, 168);
+
+        const moods = [
+          { mood: "distracted", label: "01 · BỐI RỐI / NHIỄU", lookX: -0.35, tilt: -0.05 },
+          { mood: "anxious", label: "02 · LO ÂU (KÍNH LỆCH)", lookX: 0.35, tilt: 0.05 },
+          { mood: "determined", label: "03 · PHÂN TÍCH (LÓE KÍNH)", lookX: 0, tilt: -0.03 },
+          { mood: "deep_focus", label: "04 · TẬP TRUNG SÂU", lookX: 0.25, tilt: 0.02 },
+          { mood: "tired", label: "05 · KIỆT SỨC (KÍNH TRƯỢT)", lookX: 0, tilt: -0.07 },
+          { mood: "calm_happy", label: "06 · THƯ THÁI · 余白", lookX: 0, tilt: 0.02 },
+        ];
+
+        moods.forEach((m, idx) => {
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const cx = 632 + col * 412;
+          const cy = 190 + row * 214;
+          drawCard(cx, cy, 388, 196, m.label);
+          drawBuddy(ctx, t, {
+            x: cx + 194,
+            y: cy + 136,
+            scale: 0.54,
+            mood: m.mood,
+            lookX: m.lookX,
+            tilt: m.tilt,
+          });
+        });
+
+        // Bottom Right Row: 4 Editorial & Psychology Action Poses via FocusBuddy.play
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillStyle = PALETTE.ink;
+        ctx.fillText("02 · 4 HÀNH ĐỘNG CHỦ ĐẠO CHO TÂM LÝ HỌC (NEW PRESETS)", 632, 646);
+
+        const actions = [
+          {
+            label: "A1 · ĐẨY KÍNH (adjust_glasses)",
+            badge: { text: "NEW", w: 54, bg: "#E9C46A", fg: "#202D2B" },
+            action: "adjust_glasses",
+            opts: { lookX: 0.25 },
+          },
+          {
+            label: "A2 · ĐỌC TÀI LIỆU (read_book)",
+            badge: { text: "PUBMED", w: 72, bg: "#EAE4CC", fg: "#202D2B" },
+            action: "read_book",
+            opts: {},
+          },
+          {
+            label: "A3 · SUY NGẪM SÂU (contemplate)",
+            badge: { text: "NEW", w: 54, bg: "#E9C46A", fg: "#202D2B" },
+            action: "contemplate",
+            opts: {},
+          },
+          {
+            label: "A4 · PHA TRÀ THƯ THÁI (brew_tea)",
+            badge: { text: "HABIT", w: 66, bg: "#D7E6DF", fg: "#202D2B" },
+            action: "brew_tea",
+            opts: {},
+          },
+        ];
+
+        actions.forEach((a, idx) => {
+          const cx = 632 + idx * 308;
+          const cy = 670;
+          drawCard(cx, cy, 290, 346, a.label, a.badge);
+          window.FocusBuddy.play(ctx, t, {
+            action: a.action,
+            x: cx + (a.action === "brew_tea" ? 132 : 145),
+            y: cy + 258,
+            scale: 0.84,
+            ...a.opts,
+          });
+        });
+      }
+
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => renderSheet(clock.t),
+      });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 2, duration: 2, ease: "none" }, 0);
+      window.__timelines = { main: tl };
+      renderSheet(0.5);
+    </script>
+  </body>
+</html>

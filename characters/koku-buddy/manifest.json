@@ -1,0 +1,40 @@
+{
+  "id": "koku-buddy",
+  "name": "Koku-san (刻さん — CH03 Archival Documentary Matte Clay Edition)",
+  "version": "2.0.0",
+  "style": "Two-Tier 3D Matte Clay Historian (Sculpted Indigo Scholar-Kabuto hood, Antique-Gold Crescent Crest 三日月, Haori collar 襟, Vermilion 刻 wax seal, 3-view turnaround Front/Side/Back, hand-locked archival props)",
+  "files": ["rig.js", "presets.js", "character-sheet.html", "character-sheet-v2.png"],
+  "views": ["front", "side", "back"],
+  "palette": {
+    "headHi": "#FBF5E8",
+    "headMid": "#EAE0CA",
+    "headSh": "#BDB094",
+    "hoodMid": "#24313E",
+    "torsoMid": "#1F2B36",
+    "goldMid": "#D4AF6A",
+    "crimson": "#D13B2E"
+  },
+  "moods": [
+    "calm_happy",
+    "deep_focus",
+    "determined",
+    "anxious",
+    "shocked",
+    "tired"
+  ],
+  "actions": [
+    "idle",
+    "narrate_calm",
+    "lantern_inspect",
+    "magnify_evidence",
+    "unroll_scroll",
+    "point_warroom",
+    "turning_point_shock",
+    "seal_verdict",
+    "contemplate_history",
+    "adjust_monocle",
+    "march_walk",
+    "watch_warroom_back",
+    "salute_finale"
+  ]
+}

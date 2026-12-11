@@ -1,0 +1,23 @@
+# Python & Node
+**/__pycache__/
+*.pyc
+node_modules/
+
+# HyperFrames runtime, cache & previews
+.hyperframes/
+**/.hyperframes/
+**/.thumbnails/
+**/.waveform-cache/
+**/.media/
+characters/_showcase-preview/preview-*/
+
+# Media & drafts in outputs (keep production_lessons)
+outputs/*
+!outputs/production_lessons/
+
+# Credentials & local secrets
+.env
+.env.*
+*.dpapi
+*client_secret*.json
+*token*.json

@@ -1,0 +1,39 @@
+{
+  "id": "focus-buddy",
+  "name": "Jun-Buddy (ユングの眼鏡Jun Editorial Edition)",
+  "version": "2.0.0",
+  "style": "Editorial Paper-Cutout Mascot with Jung round wire glasses, refined paper hands, and 12fps line boil",
+  "files": ["rig.js", "presets.js", "character-sheet.html"],
+  "palette": {
+    "paper": "#FFFCF3",
+    "paperShade": "#EAE4CC",
+    "ink": "#202D2B",
+    "terracotta": "#C8553D",
+    "amber": "#E9C46A",
+    "sage": "#6FA38D"
+  },
+  "moods": [
+    "calm_happy",
+    "distracted",
+    "anxious",
+    "determined",
+    "deep_focus",
+    "tired"
+  ],
+  "actions": [
+    "idle",
+    "wave",
+    "slap_card",
+    "run_cycle",
+    "jogging",
+    "push_object",
+    "focus_work",
+    "scroll_phone",
+    "read_book",
+    "brew_tea",
+    "wait_bored",
+    "adjust_glasses",
+    "contemplate"
+  ],
+  "views": ["front_3q", "top_down"]
+}
